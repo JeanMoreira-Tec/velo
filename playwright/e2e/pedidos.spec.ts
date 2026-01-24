@@ -8,6 +8,8 @@ test('Consultar Pedido aprovado', async ({ page }) => {
   await page.getByTestId('search-order-id').click();
   await page.getByTestId('search-order-id').fill('VLO-8BX164');
   await page.getByTestId('search-order-button').click();
-  await expect(page.getByTestId('order-result-id')).toContainText('VLO-8BX164');
-  await expect(page.getByTestId('order-result-status')).toContainText('APROVADO');
+  // await expect(page.getByTestId('order-result-id')).toContainText('VLO-8BX164');
+  await expect(page.getByTestId('order-result-VLO-8BX164')).toContainText('VLO-8BX164');
+  // await expect(page.getByTestId('order-result-status')).toContainText('APROVADO');
+  await expect(page.getByTestId('order-result-VLO-8BX164')).toContainText('APROVADO');
 });
